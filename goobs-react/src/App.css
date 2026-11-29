@@ -1,0 +1,134 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+}
+
+.centre {
+  margin: 0 0 15px 0;
+  text-align: center;
+}
+
+.goob-pics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+.goob-pics img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+@media (max-width: 1024) {
+  .page {
+
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .goob-pics {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    cursor: pointer;
+    transition: .2s ease;
+  }
+
+  .goob-pics img {
+    aspect-ratio: 1/1;
+  }
+}
+
+button {
+  justify-self: center;
+}
+
+.thumbnail:hover {
+  transform: scale(1.05);
+}
+
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, .85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9;
+  cursor: zoom-out;
+}
+
+.photo-container {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.zoomed-image {
+  max-width: 90vh;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.photo-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  box-sizing: border-box;
+  /* background: linear-gradient(transparent,
+      rgba(0, 0, 0, 0.85)); */
+  background-color: whitesmoke;
+  color: black;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 2;
+  visibility: hidden;
+}
+
+/* .photo-info {
+  position: relative;
+  width: 100%;
+  padding: 10px;
+  background-color: whitesmoke;
+  color: black;
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  text-align: center;
+} */
+
+.photo-container:hover .photo-info {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.photo-container:hover .thumbnail {
+  transform: scale(1.05);
+}
+
+.split {
+  display: flex;
+  justify-content: space-around;
+}
